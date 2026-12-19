@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Student Performance Predictor</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Performance Predictor</h1>
+
+        <p class="description">
+            Enter the student's information to predict the Performance Index.
+        </p>
+
+        <form method="POST" action="/predict">
+
+            <div class="form-group">
+                <label>Hours Studied:</label>
+
+                <input
+                    type="number"
+                    name="Hours_Studied"
+                    value="{{ request.form.get('Hours_Studied', '') }}"
+                    required>
+            </div>
+
+
+            <div class="form-group">
+                <label>Attendance:</label>
+
+                <input
+                    type="number"
+                    name="Attendance"
+                    value="{{ request.form.get('Attendance', '') }}"
+                    required>
+            </div>
+
+
+            <div class="form-group">
+                <label>Previous Score:</label>
+
+                <input
+                    type="number"
+                    name="Previous_Score"
+                    value="{{ request.form.get('Previous_Score', '') }}"
+                    required>
+            </div>
+
+
+            <div class="form-group">
+                <label>Sleep Hours:</label>
+
+                <input
+                    type="number"
+                    name="Sleep_Hours"
+                    value="{{ request.form.get('Sleep_Hours', '') }}"
+                    required>
+            </div>
+
+
+            <div class="form-group">
+                <label>Practice Papers:</label>
+
+                <input
+                    type="number"
+                    name="Practice_Papers"
+                    value="{{ request.form.get('Practice_Papers', '') }}"
+                    required>
+            </div>
+
+
+            <!-- PREDICT BUTTON -->
+
+            <button type="submit">
+                Predict Performance
+            </button>
+
+
+            <!-- PREDICTION RESULT -->
+
+            {% if prediction is not none and prediction != "" %}
+
+            <div class="result">
+
+                <h2>
+                    Predicted Performance Index:
+                    {{ prediction }}
+                </h2>
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- HISTORY BUTTON -->
+
+            <a href="/history" class="history-button">
+                View Prediction History
+            </a>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>

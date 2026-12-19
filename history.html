@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="container history-container">
+
+        <h1>Prediction History</h1>
+
+        <p class="description">
+            Previous student performance predictions
+        </p>
+
+
+        {% if records %}
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Hours Studied</th>
+                        <th>Attendance</th>
+                        <th>Previous Score</th>
+                        <th>Sleep Hours</th>
+                        <th>Practice Papers</th>
+                        <th>Predicted Performance</th>
+                        <th>Date & Time</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+
+                <tbody>
+
+                    {% for record in records %}
+
+                    <tr>
+
+                        <!-- ID -->
+                        <td>{{ loop.index }}</td>
+
+                        <!-- Hours Studied -->
+                        <td>{{ record[1] }}</td>
+
+                        <!-- Attendance -->
+                        <td>{{ record[2] }}</td>
+
+                        <!-- Previous Score -->
+                        <td>{{ record[3] }}</td>
+
+                        <!-- Sleep Hours -->
+                        <td>{{ record[4] }}</td>
+
+                        <!-- Practice Papers -->
+                        <td>{{ record[5] }}</td>
+
+                        <!-- Predicted Performance -->
+                        <td>
+                            <strong>{{ record[6] }}</strong>
+                        </td>
+
+                        <!-- Date -->
+                        <td>{{ record[7] }}</td>
+
+                        <!-- DELETE -->
+                        <td>
+
+                            <form
+                                action="{{ url_for('delete_prediction', id=record[0]) }}"
+                                method="POST"
+                                style="display: inline;"
+                            >
+
+                                <button
+                                    type="submit"
+                                    class="delete-btn"
+                                    onclick="return confirm('Are you sure you want to delete this prediction?');"
+                                >
+                                    Delete
+                                </button>
+
+                            </form>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="no-records">
+
+            <h2>No Prediction History</h2>
+
+            <p>
+                No prediction records are available yet.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+
+        <!-- BACK TO HOME -->
+
+        <a href="{{ url_for('home') }}" class="history-button">
+            Back to Predictor
+        </a>
+
+    </div>
+
+</body>
+
+</html>

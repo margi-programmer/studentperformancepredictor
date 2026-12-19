@@ -1,0 +1,655 @@
+/* ==============================
+   RESET
+================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* ==============================
+   BODY
+================================= */
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2
+    );
+
+    min-height: 100vh;
+    height: 100vh;
+
+    overflow: hidden;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    position: relative;
+}
+
+
+/* ==============================
+   BACKGROUND EDUCATION DOODLES
+================================= */
+
+body::before {
+    content: "📚   ✏️   📖   ⭐   📚   ✏️   📖   ⭐";
+
+    position: fixed;
+
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+
+    font-size: 45px;
+    line-height: 220px;
+
+    letter-spacing: 80px;
+
+    opacity: 0.15;
+
+    color: white;
+
+    pointer-events: none;
+
+    z-index: 0;
+
+    overflow: hidden;
+}
+
+
+/* ==============================
+   MAIN CONTAINER
+================================= */
+
+.container {
+    width: min(860px, 92vw);
+
+    max-height: 96vh;
+
+    background: rgba(255, 255, 255, 0.96);
+
+    border-radius: 28px;
+
+    padding: 20px 45px 18px;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.20);
+
+    position: relative;
+
+    z-index: 1;
+
+    overflow: hidden;
+}
+
+
+/* ==============================
+   HEADING
+================================= */
+
+h1 {
+    text-align: center;
+
+    font-size: 38px;
+
+    color: #222;
+
+    margin-bottom: 2px;
+}
+
+
+/* ==============================
+   DESCRIPTION
+================================= */
+
+.description {
+    text-align: center;
+
+    font-size: 19px;
+
+    color: #555;
+
+    margin-bottom: 10px;
+}
+
+
+/* ==============================
+   FORM
+================================= */
+
+form {
+    width: 100%;
+}
+
+
+/* ==============================
+   FORM GROUP
+================================= */
+
+.form-group {
+    margin-bottom: 7px;
+}
+
+
+/* ==============================
+   LABEL
+================================= */
+
+label {
+    display: block;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    color: #222;
+
+    margin-bottom: 4px;
+}
+
+
+/* ==============================
+   INPUT
+================================= */
+
+input {
+    width: 100%;
+
+    height: 43px;
+
+    padding: 8px 14px;
+
+    border: 2px solid #d6d6d6;
+
+    border-radius: 12px;
+
+    font-size: 17px;
+
+    outline: none;
+
+    transition: 0.2s ease;
+
+    background: white;
+}
+
+
+/* INPUT FOCUS */
+
+input:focus {
+    border-color: #667eea;
+
+    box-shadow:
+        0 0 0 3px rgba(102, 126, 234, 0.12);
+}
+
+
+/* ==============================
+   PREDICT BUTTON
+================================= */
+
+button {
+    width: 100%;
+
+    height: 48px;
+
+    margin-top: 4px;
+
+    border: none;
+
+    border-radius: 13px;
+
+    background: linear-gradient(
+        90deg,
+        #667eea,
+        #764ba2
+    );
+
+    color: white;
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.25s ease;
+
+    box-shadow:
+        0 5px 12px rgba(102, 126, 234, 0.25);
+}
+
+
+/* BUTTON HOVER */
+
+button:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 18px rgba(102, 126, 234, 0.35);
+}
+
+
+/* ==============================
+   PREDICTION RESULT
+================================= */
+
+.result {
+    width: 100%;
+
+    margin-top: 10px;
+
+    padding: 10px 15px;
+
+    border: 2px solid #667eea;
+
+    border-radius: 13px;
+
+    background: #f4f6ff;
+
+    text-align: center;
+}
+
+
+/* RESULT TEXT */
+
+.result h2 {
+    font-size: 27px;
+
+    color: #5142ad;
+
+    margin: 0;
+}
+
+
+/* ==============================
+   HISTORY BUTTON
+================================= */
+
+.history-button {
+    display: block;
+
+    width: 100%;
+
+    height: 45px;
+
+    line-height: 45px;
+
+    margin-top: 10px;
+
+    border: 2px solid #667eea;
+
+    border-radius: 13px;
+
+    background: white;
+
+    color: #5142ad;
+
+    text-align: center;
+
+    text-decoration: none;
+
+    font-size: 19px;
+
+    font-weight: bold;
+
+    transition: 0.25s ease;
+}
+
+
+/* HISTORY HOVER */
+
+.history-button:hover {
+    background: #667eea;
+
+    color: white;
+
+    transform: translateY(-2px);
+}
+
+
+/* ==============================
+   SMALL SCREEN / LAPTOP
+================================= */
+
+@media (max-height: 800px) {
+
+    .container {
+        padding: 14px 35px 12px;
+
+        border-radius: 22px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    .description {
+        font-size: 16px;
+
+        margin-bottom: 6px;
+    }
+
+    .form-group {
+        margin-bottom: 4px;
+    }
+
+    label {
+        font-size: 16px;
+
+        margin-bottom: 2px;
+    }
+
+    input {
+        height: 37px;
+
+        font-size: 15px;
+    }
+
+    button {
+        height: 42px;
+
+        font-size: 18px;
+    }
+
+    .result {
+        margin-top: 7px;
+
+        padding: 7px;
+    }
+
+    .result h2 {
+        font-size: 22px;
+    }
+
+    .history-button {
+        height: 39px;
+
+        line-height: 39px;
+
+        margin-top: 7px;
+
+        font-size: 17px;
+    }
+}
+
+
+/* ==============================
+   VERY SMALL SCREEN
+================================= */
+
+@media (max-height: 650px) {
+
+    .container {
+        padding: 10px 25px;
+    }
+
+    h1 {
+        font-size: 27px;
+    }
+
+    .description {
+        font-size: 14px;
+    }
+
+    label {
+        font-size: 14px;
+    }
+
+    input {
+        height: 32px;
+
+        font-size: 14px;
+    }
+
+    button {
+        height: 37px;
+
+        font-size: 16px;
+    }
+
+    .result h2 {
+        font-size: 19px;
+    }
+
+    .history-button {
+        height: 35px;
+
+        line-height: 35px;
+
+        font-size: 15px;
+    }
+}
+/* =========================================================
+   PREDICTION HISTORY PAGE
+========================================================= */
+
+/* Wider container for history table */
+.history-container {
+    width: min(1300px, 94vw);
+    max-width: 1300px;
+    padding: 20px 35px 18px;
+}
+
+
+/* History table wrapper */
+.table-container {
+    width: 100%;
+    overflow-x: auto;
+}
+
+
+/* History table */
+.history-container table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 5px;
+    margin-top: 10px;
+}
+
+
+/* Table headings */
+.history-container th {
+    padding: 8px 6px;
+    text-align: center;
+    vertical-align: middle;
+
+    font-size: 17px;
+    font-weight: 700;
+    color: #222;
+}
+
+
+/* Table data */
+.history-container td {
+    padding: 6px 6px;
+    text-align: center;
+    vertical-align: middle;
+
+    font-size: 16px;
+    color: #222;
+}
+
+
+/* Keep predicted performance bold */
+.history-container td strong {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   DELETE BUTTON
+========================================================= */
+
+.history-container td form {
+    width: auto;
+    margin: 0;
+    padding: 0;
+}
+
+
+/* Delete button */
+.history-container .delete-btn {
+    width: 88px;
+    height: 42px;
+
+    margin: 0 auto;
+    padding: 0;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #667eea,
+        #764ba2
+    );
+
+    color: white;
+
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 4px 10px rgba(102, 126, 234, 0.25);
+
+    transition: all 0.25s ease;
+}
+
+
+/* Delete button hover */
+.history-container .delete-btn:hover {
+    transform: translateY(-2px);
+
+    background: linear-gradient(
+        135deg,
+        #5a6fe0,
+        #6b4295
+    );
+
+    box-shadow:
+        0 7px 15px rgba(102, 126, 234, 0.35);
+}
+
+
+/* Delete button click */
+.history-container .delete-btn:active {
+    transform: translateY(0);
+}
+
+
+/* =========================================================
+   ACTION COLUMN
+========================================================= */
+
+.history-container th:last-child,
+.history-container td:last-child {
+    width: 110px;
+    min-width: 110px;
+}
+
+
+/* =========================================================
+   NO RECORDS MESSAGE
+========================================================= */
+
+.no-records {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+.no-records h2 {
+    color: #5142ad;
+    font-size: 24px;
+    margin-bottom: 8px;
+}
+
+.no-records p {
+    color: #555;
+    font-size: 16px;
+}
+
+
+/* =========================================================
+   HISTORY PAGE - SMALL LAPTOP
+========================================================= */
+
+@media (max-height: 800px) {
+
+    .history-container {
+        padding: 16px 30px 14px;
+    }
+
+    .history-container h1 {
+        font-size: 32px;
+    }
+
+    .history-container .description {
+        font-size: 16px;
+        margin-bottom: 5px;
+    }
+
+    .history-container table {
+        margin-top: 5px;
+        border-spacing: 0 3px;
+    }
+
+    .history-container th {
+        font-size: 15px;
+        padding: 6px 5px;
+    }
+
+    .history-container td {
+        font-size: 15px;
+        padding: 5px;
+    }
+
+    .history-container td strong {
+        font-size: 16px;
+    }
+
+    .history-container .delete-btn {
+        width: 82px;
+        height: 38px;
+        font-size: 15px;
+        border-radius: 10px;
+    }
+}
+
+
+/* =========================================================
+   VERY SMALL SCREEN
+========================================================= */
+
+@media (max-width: 900px) {
+
+    .history-container {
+        width: 95vw;
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .history-container table {
+        min-width: 850px;
+    }
+
+    .table-container {
+        overflow-x: auto;
+    }
+}
